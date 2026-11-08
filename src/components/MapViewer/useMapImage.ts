@@ -9,6 +9,8 @@ type MapImageState =
   | {
       status: "success";
       imageUrl: string;
+      width: number;
+      height: number;
       bounds: LatLngBoundsExpression;
     }
   | {
@@ -33,6 +35,8 @@ export function useMapImage(imageUrl: string): MapImageState {
       setState({
         status: "success",
         imageUrl,
+        width: image.naturalWidth,
+        height: image.naturalHeight,
         bounds: [
           [0, 0],
           [image.naturalHeight, image.naturalWidth],

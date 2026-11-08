@@ -1,7 +1,13 @@
 import MapViewer from "./components/MapViewer";
+
 import westCoastMap from "./assets/maps/west-coast.png";
+import { tradePoints } from "./data/tradePoints";
 
 function App() {
+  const westCoastPoints = tradePoints.filter(
+    (point) => point.mapId === "west-coast",
+  );
+
   return (
     <main className="app">
       <header className="app__header">
@@ -12,6 +18,8 @@ function App() {
       <MapViewer
         name="West Coast"
         imageUrl={westCoastMap}
+        points={westCoastPoints}
+        showCoordinatePicker={import.meta.env.DEV}
       />
     </main>
   );

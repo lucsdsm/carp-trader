@@ -50,6 +50,7 @@
   height: 100%;
   background: var(--color-background);
   font-family: inherit;
+  border: 1px solid var(--color-border);
 }
 
 .map-viewer__message {

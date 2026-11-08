@@ -9,12 +9,19 @@ import {
 
 import { useMapImage } from "./useMapImage";
 
+import TradePointMarker from "../TradePointMarker";
+import MapCoordinatePicker from "../MapCoordinatePicker";
+
+import type { TradePoint } from "../../types/trade";
+
 import "leaflet/dist/leaflet.css";
 import "./styles.css";
 
 interface MapViewerProps {
   name: string;
   imageUrl: string;
+  points?: TradePoint[];
+  showCoordinatePicker?: boolean;
 }
 
 interface FitMapControlProps {
@@ -47,6 +54,8 @@ function FitMapControl({ bounds }: FitMapControlProps) {
 export default function MapViewer({
   name,
   imageUrl,
+  points = [],
+  showCoordinatePicker = false,
 }: MapViewerProps) {
   const image = useMapImage(imageUrl);
 
@@ -104,6 +113,21 @@ export default function MapViewer({
               bounds={image.bounds}
               alt={`Mapa de ${name}`}
             />
+
+            {points.map((point) => (
+              <TradePointMarker
+                key={point.id}
+                point={point}
+                imageHeight={image.height}
+              />
+            ))}
+
+            {showCoordinatePicker && (
+              <MapCoordinatePicker
+                imageWidth={image.width}
+                imageHeight={image.height}
+              />
+            )}
 
             <ZoomControl position="bottomright" />
 

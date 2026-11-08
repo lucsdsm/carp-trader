@@ -1,0 +1,37 @@
+.map-coordinate-picker {
+  position: absolute;
+  z-index: 1000;
+  bottom: 24px;
+  left: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  max-width: calc(100% - 80px);
+  padding: 12px 14px;
+
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-small);
+
+  color: var(--color-text);
+  background: var(--color-surface);
+
+  font-size: 12px;
+
+  pointer-events: none;
+}
+
+.map-coordinate-picker__label {
+  color: var(--color-text-muted);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.map-coordinate-picker code {
+  overflow-wrap: anywhere;
+}
