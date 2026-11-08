@@ -1,0 +1,116 @@
+import { CRS } from "leaflet";
+import type { LatLngBoundsExpression } from "leaflet";
+import {
+  ImageOverlay,
+  MapContainer,
+  useMap,
+  ZoomControl,
+} from "react-leaflet";
+
+import { useMapImage } from "./useMapImage";
+
+import "leaflet/dist/leaflet.css";
+import "./styles.css";
+
+interface MapViewerProps {
+  name: string;
+  imageUrl: string;
+}
+
+interface FitMapControlProps {
+  bounds: LatLngBoundsExpression;
+}
+
+function FitMapControl({ bounds }: FitMapControlProps) {
+  const map = useMap();
+
+  function handleFitMap() {
+    map.fitBounds(bounds, {
+      padding: [24, 24],
+      animate: true,
+    });
+  }
+
+  return (
+    <div className="map-viewer__actions">
+      <button
+        className="map-viewer__fit-button"
+        type="button"
+        onClick={handleFitMap}
+      >
+        Enquadrar mapa
+      </button>
+    </div>
+  );
+}
+
+export default function MapViewer({
+  name,
+  imageUrl,
+}: MapViewerProps) {
+  const image = useMapImage(imageUrl);
+
+  return (
+    <section
+      className="map-viewer"
+      aria-label={`Mapa de ${name}`}
+    >
+      <header className="map-viewer__header">
+        <div>
+          <span className="map-viewer__eyebrow">
+            Explorador de mapas
+          </span>
+
+          <h2 className="map-viewer__title">{name}</h2>
+        </div>
+
+        <span className="map-viewer__hint">
+          Arraste para mover · Role para ampliar
+        </span>
+      </header>
+
+      <div className="map-viewer__viewport">
+        {image.status === "loading" && (
+          <p className="map-viewer__message" role="status">
+            Carregando mapa…
+          </p>
+        )}
+
+        {image.status === "error" && (
+          <p className="map-viewer__message" role="alert">
+            Não foi possível carregar o mapa. Verifique o caminho
+            da imagem.
+          </p>
+        )}
+
+        {image.status === "success" && (
+          <MapContainer
+            key={image.imageUrl}
+            className="map-viewer__map"
+            crs={CRS.Simple}
+            bounds={image.bounds}
+            boundsOptions={{ padding: [24, 24] }}
+            maxBounds={image.bounds}
+            maxBoundsViscosity={1}
+            minZoom={-8}
+            maxZoom={3}
+            zoomSnap={0.25}
+            zoomDelta={0.5}
+            zoomControl={false}
+            scrollWheelZoom
+          >
+            <ImageOverlay
+              url={image.imageUrl}
+              bounds={image.bounds}
+              alt={`Mapa de ${name}`}
+            />
+
+            <ZoomControl position="bottomright" />
+
+            <FitMapControl bounds={image.bounds} />
+          </MapContainer>
+        )}
+      </div>
+    </section>
+  );
+}
