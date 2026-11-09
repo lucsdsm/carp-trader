@@ -10,6 +10,9 @@ export const tradePoints: TradePoint[] = [
       y: 1714,
     },
     icon: "ShoppingBag",
+    
+    buys: ["coal", "fuel"],
+    sells: ["tools", "supplies"],
   },
   {
     id: "sandquery",
@@ -20,5 +23,8 @@ export const tradePoints: TradePoint[] = [
       y: 1804,
     },
     icon: "Shovel",
+
+    buys: ["coal", "fuel"],
+    sells: ["tools", "supplies"],
   },
 ];

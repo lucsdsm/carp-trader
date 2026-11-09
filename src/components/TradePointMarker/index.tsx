@@ -5,6 +5,8 @@ import type { LatLngTuple } from "leaflet";
 import type { TradePoint } from "../../types/trade";
 import { createTradePointIcon } from "./markerIcon";
 
+import TradePointPopup from "../TradePointPopup"; 
+
 import "./styles.css";
 
 interface TradePointMarkerProps {
@@ -33,20 +35,12 @@ export default function TradePointMarker({
       title={point.name}
       alt={`Trade Point: ${point.name}`}
     >
-      <Popup className="trade-point-popup">
-        <article>
-          <span className="trade-point-popup__label">
-            Trade Point
-          </span>
-
-          <h3 className="trade-point-popup__title">
-            {point.name}
-          </h3>
-
-          <p className="trade-point-popup__description">
-            Products and notes will be added to this area.
-          </p>
-        </article>
+      <Popup
+        className="trade-point-popup"
+        minWidth={240}
+        maxWidth={320}
+      >
+        <TradePointPopup point={point} />
       </Popup>
     </Marker>
   );

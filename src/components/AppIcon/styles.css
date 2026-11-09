@@ -1,0 +1,14 @@
+.app-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: inherit;
+  line-height: 0;
+}
+
+.app-icon svg {
+  display: block;
+}
