@@ -1,20 +1,7 @@
 import { divIcon } from "leaflet";
-import {
-  createElement,
-  Factory,
-  Fuel,
-  Store,
-  Warehouse,
-} from "lucide";
+import { createElement, icons } from "lucide";
 
 import type { TradePointIcon } from "../../types/trade";
-
-const iconRegistry = {
-  factory: Factory,
-  warehouse: Warehouse,
-  fuel: Fuel,
-  store: Store,
-} satisfies Record<TradePointIcon, typeof Factory>;
 
 const defaultMarkerIcon = divIcon({
   className: "trade-point-marker",
@@ -31,7 +18,16 @@ export function createTradePointIcon(
     return defaultMarkerIcon;
   }
 
-  const svg = createElement(iconRegistry[iconName], {
+  const iconDefinition = Object.hasOwn(icons, iconName)
+    ? icons[iconName]
+    : undefined;
+
+  // Também protege contra nomes inválidos recebidos em tempo de execução.
+  if (!iconDefinition) {
+    return defaultMarkerIcon;
+  }
+
+  const svg = createElement(iconDefinition, {
     width: 20,
     height: 20,
     "stroke-width": 2,

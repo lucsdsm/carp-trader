@@ -1,10 +1,8 @@
-export type MapId = "utah" | "east-coast" | "west-coast";
+import type { icons } from "lucide";
 
-export type TradePointIcon =
-  | "factory"
-  | "warehouse"
-  | "fuel"
-  | "store";
+export type TradePointIcon = keyof typeof icons;
+
+export type MapId = "utah" | "east-coast" | "west-coast";
 
 export interface MapPosition {
   x: number;

@@ -2,32 +2,23 @@ import type { TradePoint } from "../types/trade";
 
 export const tradePoints: TradePoint[] = [
   {
-    id: "west-coast-point-001",
+    id: "highstreetstore",
     mapId: "west-coast",
-    name: "Fábrica de exemplo",
+    name: "High Street Store",
     position: {
-      x: 1200,
-      y: 800,
+      x: 1649,
+      y: 1714,
     },
-    icon: "factory",
+    icon: "ShoppingBag",
   },
   {
-    id: "west-coast-point-002",
+    id: "sandquery",
     mapId: "west-coast",
-    name: "Depósito de exemplo",
-    position: {
-      x: 1500,
-      y: 1000,
-    },
-    icon: "warehouse",
-  },
-  {
-    id: "west-coast-point-003",
-    mapId: "west-coast",
-    name: "Ponto sem ícone",
+    name: "Sand Query",
     position: {
       x: 1800,
-      y: 1200,
+      y: 1804,
     },
+    icon: "Shovel",
   },
 ];
