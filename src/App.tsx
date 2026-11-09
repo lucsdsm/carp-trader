@@ -1,27 +1,47 @@
-import MapViewer from "./components/MapViewer";
+import { useState } from "react";
 
-import westCoastMap from "./assets/maps/west-coast.png";
+import MapViewer from "./components/MapViewer";
+import Sidebar from "./components/Sidebar";
+
+import { maps } from "./data/maps";
 import { tradePoints } from "./data/tradePoints";
 
+import type { MapId } from "./types/trade";
+
 function App() {
-  const westCoastPoints = tradePoints.filter(
-    (point) => point.mapId === "west-coast",
+  const [selectedMapId, setSelectedMapId] =
+    useState<MapId>("west-coast");
+
+  const selectedMap = maps.find(
+    (map) => map.id === selectedMapId,
+  );
+
+  if (!selectedMap) {
+    return <p role="alert">Mapa não encontrado.</p>;
+  }
+
+  const selectedPoints = tradePoints.filter(
+    (point) => point.mapId === selectedMapId,
   );
 
   return (
-    <main className="app">
-      <header className="app__header">
-        <h1>Carp Trader</h1>
-        <p>Planejamento de comércio e exploração dos mapas.</p>
-      </header>
-
-      <MapViewer
-        name="West Coast"
-        imageUrl={westCoastMap}
-        points={westCoastPoints}
-        showCoordinatePicker={import.meta.env.DEV}
+    <div className="app">
+      <Sidebar
+        maps={maps}
+        selectedMapId={selectedMapId}
+        onMapChange={setSelectedMapId}
       />
-    </main>
+
+      <main className="app__content">
+        <MapViewer
+          key={selectedMap.id}
+          name={selectedMap.name}
+          imageUrl={selectedMap.imageUrl}
+          points={selectedPoints}
+          showCoordinatePicker={true}
+        />
+      </main>
+    </div>
   );
 }
 

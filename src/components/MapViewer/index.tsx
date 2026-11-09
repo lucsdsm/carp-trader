@@ -45,7 +45,7 @@ function FitMapControl({ bounds }: FitMapControlProps) {
         type="button"
         onClick={handleFitMap}
       >
-        Enquadrar mapa
+        RESET
       </button>
     </div>
   );
@@ -67,14 +67,14 @@ export default function MapViewer({
       <header className="map-viewer__header">
         <div>
           <span className="map-viewer__eyebrow">
-            Explorador de mapas
+            MAP EXPLORER
           </span>
 
           <h2 className="map-viewer__title">{name}</h2>
         </div>
 
         <span className="map-viewer__hint">
-          Arraste para mover · Role para ampliar
+          Drag to move, scroll to zoom
         </span>
       </header>
 

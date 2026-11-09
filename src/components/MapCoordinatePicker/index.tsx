@@ -47,7 +47,7 @@ export default function MapCoordinatePicker({
       aria-live="polite"
     >
       <span className="map-coordinate-picker__label">
-        Coordenada
+        Coordinates
       </span>
 
       {position ? (
@@ -55,7 +55,7 @@ export default function MapCoordinatePicker({
           {`position: { x: ${position.x}, y: ${position.y} }`}
         </code>
       ) : (
-        <span>Clique no mapa para obter as coordenadas.</span>
+        <span>Click on the map to get the coordinates.</span>
       )}
     </div>
   );

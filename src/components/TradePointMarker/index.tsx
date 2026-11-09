@@ -31,12 +31,12 @@ export default function TradePointMarker({
       position={position}
       icon={markerIcon}
       title={point.name}
-      alt={`Ponto de comércio: ${point.name}`}
+      alt={`Trade Point: ${point.name}`}
     >
       <Popup className="trade-point-popup">
         <article>
           <span className="trade-point-popup__label">
-            Ponto de comércio
+            Trade Point
           </span>
 
           <h3 className="trade-point-popup__title">
@@ -44,7 +44,7 @@ export default function TradePointMarker({
           </h3>
 
           <p className="trade-point-popup__description">
-            Produtos e anotações serão adicionados nesta área.
+            Products and notes will be added to this area.
           </p>
         </article>
       </Popup>
