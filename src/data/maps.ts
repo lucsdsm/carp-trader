@@ -1,6 +1,6 @@
 import utahImage from "../assets/maps/utah.png";
 import eastCoastImage from "../assets/maps/east-coast.png";
-import westCoastImage from "../assets/maps/west-coast.png";
+import westCoastImage from "../assets/maps/west-coast2.png";
 
 import type { MapId } from "../types/trade";
 

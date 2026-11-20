@@ -8,6 +8,7 @@ import {
 } from "react-leaflet";
 
 import { useMapImage } from "./useMapImage";
+import { useTradeHighlight } from "./useTradeHighlight";
 
 import TradePointMarker from "../TradePointMarker";
 import MapCoordinatePicker from "../MapCoordinatePicker";
@@ -58,6 +59,13 @@ export default function MapViewer({
   showCoordinatePicker = false,
 }: MapViewerProps) {
   const image = useMapImage(imageUrl);
+
+  const {
+    highlight,
+    setHighlight,
+    clearHighlight,
+    matchesHighlight,
+  } = useTradeHighlight();
 
   return (
     <section
@@ -114,13 +122,26 @@ export default function MapViewer({
               alt={`Mapa de ${name}`}
             />
 
-            {points.map((point) => (
-              <TradePointMarker
-                key={point.id}
-                point={point}
-                imageHeight={image.height}
-              />
-            ))}
+            {points.map((point) => {
+              const isHighlighted = matchesHighlight(point);
+
+              const isDimmed =
+                highlight !== null &&
+                point.id !== highlight.sourcePointId &&
+                !isHighlighted;
+
+              return (
+                <TradePointMarker
+                  key={point.id}
+                  point={point}
+                  imageHeight={image.height}
+                  isHighlighted={isHighlighted}
+                  isDimmed={isDimmed}
+                  onHighlightChange={setHighlight}
+                  onHighlightClear={clearHighlight}
+                />
+              );
+            })}
 
             {showCoordinatePicker && (
               <MapCoordinatePicker

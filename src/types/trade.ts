@@ -27,3 +27,9 @@ export interface TradePoint {
   buys: string[];
   sells: string[];
 }
+
+export interface TradeHighlight {
+  productId: string;
+  sourcePointId: string;
+  targetDirection: "buys" | "sells";
+}

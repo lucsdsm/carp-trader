@@ -60,3 +60,7 @@
   color: var(--color-text);
   background: var(--color-surface-hover);
 }
+
+.trade-point-marker__highlight {
+  filter: drop-shadow(0 0 6px rgb(255 107 0 / 65%));
+}
