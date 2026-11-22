@@ -20,7 +20,11 @@
 
   font-size: var(--font-size-sm);
 
-  pointer-events: none;
+  pointer-events: auto;
+}
+
+.map-coordinate-picker--copyable {
+  cursor: pointer;
 }
 
 .map-coordinate-picker__label {
@@ -32,6 +36,20 @@
   text-transform: uppercase;
 }
 
-.map-coordinate-picker code {
+.map-coordinate-picker__copy {
   overflow-wrap: anywhere;
+}
+
+.map-coordinate-picker--copyable:hover .map-coordinate-picker__copy,
+.map-coordinate-picker--copyable:focus-visible .map-coordinate-picker__copy {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.map-coordinate-picker__feedback {
+  min-height: 1em;
+
+  color: var(--color-text-muted);
+
+  font-size: var(--font-size-2xs);
 }

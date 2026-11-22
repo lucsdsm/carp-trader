@@ -83,6 +83,11 @@ export default function Sidebar({
             aria-expanded={mapMenuOpen}
             onClick={() => setMapMenuOpen((open) => !open)}
           >
+            <span
+              className="sidebar__map-dot"
+              data-map-id={selectedMap?.id}
+              aria-hidden="true"
+            />
             <span>{selectedMap?.name ?? "Select map"}</span>
             <span
               className="sidebar__select-chevron"
@@ -108,6 +113,7 @@ export default function Sidebar({
                 >
                   <span
                     className="sidebar__map-dot"
+                    data-map-id={map.id}
                     aria-hidden="true"
                   />
                   {map.name}

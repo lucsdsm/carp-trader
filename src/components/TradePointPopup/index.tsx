@@ -1,4 +1,5 @@
 import AppIcon from "../AppIcon";
+import { useState } from "react";
 
 import TradeProductRow from "../TradeProductRow";
 
@@ -28,6 +29,8 @@ interface ProductListProps {
   targetDirection: TradeHighlight["targetDirection"];
   onHighlightChange: (highlight: TradeHighlight) => void;
   onHighlightClear: () => void;
+  openRatingKey: string | null;
+  onRatingMenuToggle: (key: string | null) => void;
 }
 
 function ProductList({
@@ -40,6 +43,8 @@ function ProductList({
   targetDirection,
   onHighlightChange,
   onHighlightClear,
+  openRatingKey,
+  onRatingMenuToggle,
 }: ProductListProps) {
   return (
     <section className="trade-point-popup__section">
@@ -84,6 +89,12 @@ function ProductList({
                   });
                 }}
                 onHighlightClear={onHighlightClear}
+                ratingMenuKey={`${sourcePointId}:${direction}:${productId}`}
+                ratingMenuOpen={
+                  openRatingKey ===
+                  `${sourcePointId}:${direction}:${productId}`
+                }
+                onRatingMenuToggle={onRatingMenuToggle}
               />
             ))}
           </ul>
@@ -98,6 +109,10 @@ export default function TradePointPopup({
   onHighlightClear,
   onClose,
 }: TradePointPopupProps) {
+  const [openRatingKey, setOpenRatingKey] = useState<string | null>(
+    null,
+  );
+
   return (
     <article className="trade-point-popup__body">
       <header className="trade-point-popup__header">
@@ -131,6 +146,8 @@ export default function TradePointPopup({
           targetDirection="sells"
           onHighlightChange={onHighlightChange}
           onHighlightClear={onHighlightClear}
+          openRatingKey={openRatingKey}
+          onRatingMenuToggle={setOpenRatingKey}
         />
 
         <ProductList
@@ -143,6 +160,8 @@ export default function TradePointPopup({
           targetDirection="buys"
           onHighlightChange={onHighlightChange}
           onHighlightClear={onHighlightClear}
+          openRatingKey={openRatingKey}
+          onRatingMenuToggle={setOpenRatingKey}
         />
       </div>
     </article>

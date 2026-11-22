@@ -1,5 +1,4 @@
 import AppIcon from "../AppIcon";
-import { useState } from "react";
 
 import { products } from "../../data/products";
 
@@ -20,6 +19,9 @@ interface TradeProductRowProps {
   actionLabel: string;
   onHighlight: () => void;
   onHighlightClear: () => void;
+  ratingMenuOpen: boolean;
+  onRatingMenuToggle: (key: string | null) => void;
+  ratingMenuKey: string;
 }
 
 export default function TradeProductRow({
@@ -30,15 +32,17 @@ export default function TradeProductRow({
   actionLabel,
   onHighlight,
   onHighlightClear,
+  ratingMenuOpen,
+  onRatingMenuToggle,
+  ratingMenuKey,
 }: TradeProductRowProps) {
-  const [ratingMenuOpen, setRatingMenuOpen] = useState(false);
-
   const product = Object.hasOwn(products, productId)
     ? products[productId]
     : undefined;
 
   const productName =
     product?.name ?? `Unknown product: ${productId}`;
+  const isFromOtherMap = product?.mapId !== mapId;
 
   const { rating, error, changeRating } = useTradeRating({
     mapId,
@@ -54,6 +58,8 @@ export default function TradeProductRow({
       <div
         className="trade-product-row__content"
         data-rating={canRate ? rating ?? "unrated" : "unrated"}
+        data-product-map={product?.mapId}
+        data-from-other-map={isFromOtherMap}
         onPointerDown={(event) => event.stopPropagation()}
         onMouseDown={(event) => event.stopPropagation()}
         onClick={(event) => event.stopPropagation()}
@@ -81,7 +87,11 @@ export default function TradeProductRow({
               aria-label={`Avaliar venda de ${productName} neste local`}
               aria-haspopup="menu"
               aria-expanded={ratingMenuOpen}
-              onClick={() => setRatingMenuOpen((open) => !open)}
+              onClick={() => {
+                onRatingMenuToggle(
+                  ratingMenuOpen ? null : ratingMenuKey,
+                );
+              }}
             >
               <span
                 className="trade-product-row__rating-dot"
@@ -119,7 +129,7 @@ export default function TradeProductRow({
                     data-selected={rating === value || (!rating && value === "")}
                     onClick={() => {
                       changeRating(value);
-                      setRatingMenuOpen(false);
+                      onRatingMenuToggle(null);
                     }}
                   >
                     <span

@@ -39,7 +39,7 @@ function routePath(
   const controlX = Math.max(12, Math.min(imageWidth - 12, centerX + unitY * bend));
   const controlY = Math.max(12, Math.min(imageHeight - 12, centerY - unitX * bend));
 
-  return `M ${sourceX + unitX * 20} ${sourceY + unitY * 20} Q ${controlX} ${controlY} ${targetX - unitX * 24} ${targetY - unitY * 24}`;
+  return `M ${sourceX} ${sourceY} Q ${controlX} ${controlY} ${targetX} ${targetY}`;
 }
 
 export default function TradeConnections({
@@ -63,7 +63,12 @@ export default function TradeConnections({
 
     const seller = highlight.targetDirection === "sells" ? point : source;
     const buyer = highlight.targetDirection === "sells" ? source : point;
-    const path = routePath(seller, buyer, imageWidth, imageHeight);
+    const path = routePath(
+      seller,
+      buyer,
+      imageWidth,
+      imageHeight,
+    );
     return path ? [{ id: point.id, path }] : [];
   });
 
@@ -80,22 +85,10 @@ export default function TradeConnections({
         "aria-hidden": "true",
       }}
     >
-      <defs>
-        <marker
-          id="trade-connection-arrow"
-          markerWidth="8"
-          markerHeight="8"
-          refX="6"
-          refY="4"
-          orient="auto"
-        >
-          <path d="M 1 1 L 7 4 L 1 7 Z" className="trade-connections__arrow" />
-        </marker>
-      </defs>
       {routes.map(({ id, path }) => (
         <g key={id} className="trade-connections__route">
           <path d={path} className="trade-connections__shadow" />
-          <path d={path} className="trade-connections__line" markerEnd="url(#trade-connection-arrow)" />
+          <path d={path} className="trade-connections__line" />
           <path d={path} className="trade-connections__flow" />
         </g>
       ))}

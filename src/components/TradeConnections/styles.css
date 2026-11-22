@@ -30,10 +30,6 @@
   vector-effect: non-scaling-stroke;
 }
 
-.trade-connections__arrow {
-  fill: var(--color-accent);
-}
-
 @keyframes trade-connection-flow {
   to {
     stroke-dashoffset: -18;

@@ -90,7 +90,6 @@
 .sidebar__select {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
 
   width: 100%;
@@ -107,6 +106,10 @@
   cursor: pointer;
 }
 
+.sidebar__select .sidebar__map-dot {
+  flex-shrink: 0;
+}
+
 .sidebar__select:hover,
 .sidebar__select[aria-expanded="true"] {
   border-color: rgb(255 107 0 / 55%);
@@ -114,6 +117,8 @@
 }
 
 .sidebar__select-chevron {
+  margin-left: auto;
+
   color: var(--color-text-muted);
   font-size: var(--font-size-lg);
   line-height: 1;
@@ -164,7 +169,15 @@
   box-shadow: 0 0 0 2px rgb(255 255 255 / 5%);
 }
 
-.sidebar__map-option[data-selected="true"] .sidebar__map-dot {
+.sidebar__map-dot[data-map-id="west-coast"] {
+  background: #60a5fa;
+}
+
+.sidebar__map-dot[data-map-id="east-coast"] {
+  background: #86efac;
+}
+
+.sidebar__map-dot[data-map-id="utah"] {
   background: var(--color-accent);
 }
 
