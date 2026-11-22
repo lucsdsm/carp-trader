@@ -1,0 +1,47 @@
+.trade-connections {
+  pointer-events: none;
+  overflow: visible;
+}
+
+.trade-connections__route {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trade-connections__shadow {
+  stroke: rgb(0 0 0 / 75%);
+  stroke-width: 9;
+  vector-effect: non-scaling-stroke;
+}
+
+.trade-connections__line {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 5px var(--color-accent));
+  vector-effect: non-scaling-stroke;
+}
+
+.trade-connections__flow {
+  stroke: var(--color-focus);
+  stroke-width: 2;
+  stroke-dasharray: 3 15;
+  animation: trade-connection-flow 1.2s linear infinite;
+  vector-effect: non-scaling-stroke;
+}
+
+.trade-connections__arrow {
+  fill: var(--color-accent);
+}
+
+@keyframes trade-connection-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trade-connections__flow {
+    animation: none;
+  }
+}

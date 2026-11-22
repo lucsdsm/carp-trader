@@ -55,7 +55,7 @@ function ProductList({
 
       {productIds.length === 0 ? (
         <p className="trade-point-popup__empty">
-          Empty for now.
+          {/* Empty for now. */}
         </p>
       ) : (
         <ul className="trade-point-popup__products">

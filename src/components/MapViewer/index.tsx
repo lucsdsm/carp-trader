@@ -14,6 +14,7 @@ import { useTradeHighlight } from "./useTradeHighlight";
 import TradePointMarker from "../TradePointMarker";
 import MapCoordinatePicker from "../MapCoordinatePicker";
 import TradePointPopup from "../TradePointPopup";
+import TradeConnections from "../TradeConnections";
 
 import type { TradePoint } from "../../types/trade";
 
@@ -126,6 +127,16 @@ export default function MapViewer({
               alt={`Mapa de ${name}`}
             />
 
+            {highlight && (
+              <TradeConnections
+                points={points}
+                highlight={highlight}
+                imageWidth={image.width}
+                imageHeight={image.height}
+                bounds={image.bounds}
+              />
+            )}
+
             {points.map((point) => {
               const scaledPoint: TradePoint = {
                 ...point,
@@ -155,7 +166,10 @@ export default function MapViewer({
                   imageHeight={image.height}
                   isHighlighted={isHighlighted}
                   isDimmed={isDimmed}
-                  onPointSelect={setSelectedPoint}
+                  onPointSelect={(selected) => {
+                    setSelectedPoint(selected);
+                    clearHighlight();
+                  }}
                 />
               );
             })}
