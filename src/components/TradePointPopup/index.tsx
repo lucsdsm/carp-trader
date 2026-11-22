@@ -1,8 +1,10 @@
 import AppIcon from "../AppIcon";
 
-import { products } from "../../data/products";
+import TradeProductRow from "../TradeProductRow";
 
 import type {
+  MapId,
+  TradeDirection,
   TradeHighlight,
   TradePoint,
 } from "../../types/trade";
@@ -13,13 +15,16 @@ interface TradePointPopupProps {
   point: TradePoint;
   onHighlightChange: (highlight: TradeHighlight) => void;
   onHighlightClear: () => void;
+  onClose?: () => void;
 }
 
 interface ProductListProps {
   title: string;
   description: string;
   productIds: string[];
+  mapId: MapId;
   sourcePointId: string;
+  direction: TradeDirection;
   targetDirection: TradeHighlight["targetDirection"];
   onHighlightChange: (highlight: TradeHighlight) => void;
   onHighlightClear: () => void;
@@ -29,7 +34,9 @@ function ProductList({
   title,
   description,
   productIds,
+  mapId,
   sourcePointId,
+  direction,
   targetDirection,
   onHighlightChange,
   onHighlightClear,
@@ -52,47 +59,34 @@ function ProductList({
         </p>
       ) : (
         <ul className="trade-point-popup__products">
-          {productIds.map((productId) => {
-            const product = Object.hasOwn(products, productId)
-              ? products[productId]
-              : undefined;
-
-            const productName =
-              product?.name ?? `Unknown product: ${productId}`;
-
-            const actionLabel =
-              targetDirection === "sells"
-                ? "Highlight sellers"
-                : "Highlight buyers";
-
-            function highlightProduct() {
-              onHighlightChange({
-                productId,
-                sourcePointId,
-                targetDirection,
-              });
-            }
-
-            return (
-              <li key={productId}>
-                <button
-                  type="button"
-                  className="trade-point-popup__product"
-                  aria-label={`${actionLabel}: ${productName}`}
-                  onMouseEnter={highlightProduct}
-                  onMouseLeave={onHighlightClear}
-                  onFocus={highlightProduct}
-                  onBlur={onHighlightClear}
-                  onClick={highlightProduct}
-                >
-                  <AppIcon name={product?.icon} />
-
-                  <span>{productName}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+            {productIds.map((productId) => (
+              <TradeProductRow
+                key={JSON.stringify([
+                  mapId,
+                  sourcePointId,
+                  direction,
+                  productId,
+                ])}
+                mapId={mapId}
+                pointId={sourcePointId}
+                productId={productId}
+                direction={direction}
+                actionLabel={
+                  targetDirection === "sells"
+                    ? "Highlight sellers"
+                    : "Highlight buyers"
+                }
+                onHighlight={() => {
+                  onHighlightChange({
+                    productId,
+                    sourcePointId,
+                    targetDirection,
+                  });
+                }}
+                onHighlightClear={onHighlightClear}
+              />
+            ))}
+          </ul>
       )}
     </section>
   );
@@ -102,6 +96,7 @@ export default function TradePointPopup({
   point,
   onHighlightChange,
   onHighlightClear,
+  onClose,
 }: TradePointPopupProps) {
   return (
     <article className="trade-point-popup__body">
@@ -113,6 +108,16 @@ export default function TradePointPopup({
             {point.name}
           </h3>
         </div>
+        {onClose && (
+          <button
+            type="button"
+            className="trade-point-popup__close"
+            aria-label={`Fechar comércio de ${point.name}`}
+            onClick={onClose}
+          >
+            ×
+          </button>
+        )}
       </header>
 
       <div className="trade-point-popup__trade">
@@ -120,7 +125,9 @@ export default function TradePointPopup({
           title="Buy"
           description="from you"
           productIds={point.buys}
+          mapId={point.mapId}
           sourcePointId={point.id}
+          direction="buys"
           targetDirection="sells"
           onHighlightChange={onHighlightChange}
           onHighlightClear={onHighlightClear}
@@ -130,7 +137,9 @@ export default function TradePointPopup({
           title="Sell"
           description="to you"
           productIds={point.sells}
+          mapId={point.mapId}
           sourcePointId={point.id}
+          direction="sells"
           targetDirection="buys"
           onHighlightChange={onHighlightChange}
           onHighlightClear={onHighlightClear}

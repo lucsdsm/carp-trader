@@ -1,5 +1,6 @@
 import type { MapDefinition } from "../../data/maps";
 import type { MapId } from "../../types/trade";
+import { useState } from "react";
 
 import "./styles.css";
 
@@ -16,11 +17,15 @@ export default function Sidebar({
   onMapChange,
   logoUrl,
 }: SidebarProps) {
+  const [mapMenuOpen, setMapMenuOpen] = useState(false);
+  const selectedMap = maps.find((map) => map.id === selectedMapId);
+
   function handleMapChange(value: string) {
     const selectedMap = maps.find((map) => map.id === value);
 
     if (selectedMap) {
       onMapChange(selectedMap.id);
+      setMapMenuOpen(false);
     }
   }
 
@@ -69,20 +74,48 @@ export default function Sidebar({
           Map
         </label>
 
-        <select
-          id="map-selector"
-          className="sidebar__select"
-          value={selectedMapId}
-          onChange={(event) => {
-            handleMapChange(event.target.value);
-          }}
-        >
-          {maps.map((map) => (
-            <option key={map.id} value={map.id}>
-              {map.name}
-            </option>
-          ))}
-        </select>
+        <div className="sidebar__map-selector">
+          <button
+            id="map-selector"
+            type="button"
+            className="sidebar__select"
+            aria-haspopup="menu"
+            aria-expanded={mapMenuOpen}
+            onClick={() => setMapMenuOpen((open) => !open)}
+          >
+            <span>{selectedMap?.name ?? "Select map"}</span>
+            <span
+              className="sidebar__select-chevron"
+              aria-hidden="true"
+            >
+            </span>
+          </button>
+
+          {mapMenuOpen && (
+            <div
+              className="sidebar__map-menu"
+              role="menu"
+              aria-label="Select map"
+            >
+              {maps.map((map) => (
+                <button
+                  key={map.id}
+                  type="button"
+                  role="menuitem"
+                  className="sidebar__map-option"
+                  data-selected={map.id === selectedMapId}
+                  onClick={() => handleMapChange(map.id)}
+                >
+                  <span
+                    className="sidebar__map-dot"
+                    aria-hidden="true"
+                  />
+                  {map.name}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* <p className="sidebar__description">
           

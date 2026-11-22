@@ -27,7 +27,7 @@
   display: block;
 
   color: var(--color-text-muted);
-  font-size: 10px;
+  font-size: var(--font-size-2xs);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -36,13 +36,13 @@
 .map-viewer__title {
   margin: 2px 0 0;
 
-  font-size: 20px;
+  font-size: var(--font-size-2xl);
   font-weight: 700;
 }
 
 .map-viewer__hint {
   color: var(--color-text-muted);
-  font-size: 12px;
+  font-size: var(--font-size-sm);
 }
 
 .map-viewer__viewport {
@@ -53,6 +53,20 @@
   overflow: hidden;
 
   background: var(--color-background);
+}
+
+.map-viewer__trade-panel {
+  position: absolute;
+  z-index: 1100;
+  top: 16px;
+
+  width: min(380px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+
+  border: 0px solid rgb(255 255 255 / 8%);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
 }
 
 .map-viewer__map {
@@ -93,7 +107,7 @@
   color: var(--color-text);
   background: var(--color-surface);
 
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 700;
   text-transform: uppercase;
 }

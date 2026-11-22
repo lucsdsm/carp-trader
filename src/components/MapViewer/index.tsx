@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { CRS } from "leaflet";
 import type { LatLngBoundsExpression } from "leaflet";
 import {
@@ -12,6 +13,7 @@ import { useTradeHighlight } from "./useTradeHighlight";
 
 import TradePointMarker from "../TradePointMarker";
 import MapCoordinatePicker from "../MapCoordinatePicker";
+import TradePointPopup from "../TradePointPopup";
 
 import type { TradePoint } from "../../types/trade";
 
@@ -59,6 +61,8 @@ export default function MapViewer({
   showCoordinatePicker = false,
 }: MapViewerProps) {
   const image = useMapImage(imageUrl);
+  const [selectedPoint, setSelectedPoint] =
+    useState<TradePoint | null>(null);
 
   const {
     highlight,
@@ -123,6 +127,20 @@ export default function MapViewer({
             />
 
             {points.map((point) => {
+              const scaledPoint: TradePoint = {
+                ...point,
+                position: {
+                  x: Math.round(
+                    point.position.x *
+                      (image.width / 2048),
+                  ),
+                  y: Math.round(
+                    point.position.y *
+                      (image.height / 2048),
+                  ),
+                },
+              };
+
               const isHighlighted = matchesHighlight(point);
 
               const isDimmed =
@@ -133,12 +151,11 @@ export default function MapViewer({
               return (
                 <TradePointMarker
                   key={point.id}
-                  point={point}
+                  point={scaledPoint}
                   imageHeight={image.height}
                   isHighlighted={isHighlighted}
                   isDimmed={isDimmed}
-                  onHighlightChange={setHighlight}
-                  onHighlightClear={clearHighlight}
+                  onPointSelect={setSelectedPoint}
                 />
               );
             })}
@@ -154,6 +171,23 @@ export default function MapViewer({
 
             <FitMapControl bounds={image.bounds} />
           </MapContainer>
+        )}
+
+        {selectedPoint && (
+          <aside
+            className="map-viewer__trade-panel"
+            aria-label={`Comércio de ${selectedPoint.name}`}
+          >
+            <TradePointPopup
+              point={selectedPoint}
+              onHighlightChange={setHighlight}
+              onHighlightClear={clearHighlight}
+              onClose={() => {
+                setSelectedPoint(null);
+                clearHighlight();
+              }}
+            />
+          </aside>
         )}
       </div>
     </section>

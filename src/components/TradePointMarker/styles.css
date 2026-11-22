@@ -4,6 +4,11 @@
 
   border: 0;
   background: transparent;
+
+  transition:
+    opacity 220ms ease,
+    filter 220ms ease,
+    transform 220ms ease;
 }
 
 .trade-point-marker__dot {
@@ -48,7 +53,10 @@
 
   transition:
     background-color 150ms ease,
-    color 150ms ease;
+    color 150ms ease,
+    opacity 220ms ease,
+    filter 220ms ease,
+    transform 220ms ease;
 }
 
 .trade-point-marker__symbol svg {

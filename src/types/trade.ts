@@ -6,6 +6,10 @@ export type TradePointIcon = IconName;
 
 export type MapId = "utah" | "east-coast" | "west-coast";
 
+export type TradeDirection = "buys" | "sells";
+
+export type TradeRating = "good" | "neutral" | "bad";
+
 export interface MapPosition {
   x: number;
   y: number;

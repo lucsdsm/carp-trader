@@ -1,15 +1,8 @@
 import { useMemo } from "react";
-import {
-  CircleMarker,
-  Marker,
-  Popup,
-} from "react-leaflet";
-import type { LatLngTuple } from "leaflet";
-
-import TradePointPopup from "../TradePointPopup";
+import { Marker } from "react-leaflet";
+import type { LatLngTuple, LeafletMouseEvent } from "leaflet";
 
 import type {
-  TradeHighlight,
   TradePoint,
 } from "../../types/trade";
 
@@ -22,8 +15,7 @@ interface TradePointMarkerProps {
   imageHeight: number;
   isHighlighted: boolean;
   isDimmed: boolean;
-  onHighlightChange: (highlight: TradeHighlight) => void;
-  onHighlightClear: () => void;
+  onPointSelect: (point: TradePoint) => void;
 }
 
 export default function TradePointMarker({
@@ -31,8 +23,7 @@ export default function TradePointMarker({
   imageHeight,
   isHighlighted,
   isDimmed,
-  onHighlightChange,
-  onHighlightClear,
+  onPointSelect,
 }: TradePointMarkerProps) {
   const markerIcon = useMemo(
     () => createTradePointIcon(point.icon),
@@ -44,31 +35,22 @@ export default function TradePointMarker({
     point.position.x,
   ];
 
+  function handleClick(event: LeafletMouseEvent) {
+    event.originalEvent.stopPropagation();
+    onPointSelect(point);
+  }
+
   return (
-    <>
-      <Marker
-        position={position}
-        icon={markerIcon}
-        title={point.name}
-        alt={`Ponto de comércio: ${point.name}`}
-        opacity={isDimmed ? 0.3 : 1}
-        zIndexOffset={isHighlighted ? 1000 : 0}
-        eventHandlers={{
-          popupclose: onHighlightClear,
-        }}
-      >
-        <Popup
-          className="trade-point-popup"
-          minWidth={240}
-          maxWidth={320}
-        >
-          <TradePointPopup
-            point={point}
-            onHighlightChange={onHighlightChange}
-            onHighlightClear={onHighlightClear}
-          />
-        </Popup>
-      </Marker>
-    </>
+    <Marker
+      position={position}
+      icon={markerIcon}
+      title={point.name}
+      alt={`Ponto de comércio: ${point.name}`}
+      opacity={isDimmed ? 0.3 : 1}
+      zIndexOffset={isHighlighted ? 1000 : 0}
+      eventHandlers={{
+        click: handleClick,
+      }}
+    />
   );
 }

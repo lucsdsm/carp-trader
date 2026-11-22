@@ -3,19 +3,31 @@ import { createElement, icons } from "lucide";
 
 import type { TradePointIcon } from "../../types/trade";
 
-const defaultMarkerIcon = divIcon({
-  className: "trade-point-marker",
-  html: '<span class="trade-point-marker__dot" aria-hidden="true"></span>',
-  iconSize: [24, 24],
-  iconAnchor: [12, 12],
-  popupAnchor: [0, -14],
-});
-
 export function createTradePointIcon(
   iconName?: TradePointIcon,
+  popupDirection:
+    | "top"
+    | "bottom"
+    | "left"
+    | "right" = "bottom",
 ) {
+  const popupAnchor: [number, number] =
+    popupDirection === "top"
+      ? [0, -20]
+      : popupDirection === "bottom"
+        ? [0, 28]
+        : popupDirection === "left"
+          ? [-28, 0]
+          : [28, 0];
+
   if (!iconName) {
-    return defaultMarkerIcon;
+    return divIcon({
+      className: "trade-point-marker",
+      html: '<span class="trade-point-marker__dot" aria-hidden="true"></span>',
+      iconSize: [24, 24],
+      iconAnchor: [12, 12],
+      popupAnchor,
+    });
   }
 
   const iconDefinition = Object.hasOwn(icons, iconName)
@@ -24,7 +36,13 @@ export function createTradePointIcon(
 
   // Também protege contra nomes inválidos recebidos em tempo de execução.
   if (!iconDefinition) {
-    return defaultMarkerIcon;
+    return divIcon({
+      className: "trade-point-marker",
+      html: '<span class="trade-point-marker__dot" aria-hidden="true"></span>',
+      iconSize: [24, 24],
+      iconAnchor: [12, 12],
+      popupAnchor,
+    });
   }
 
   const svg = createElement(iconDefinition, {
@@ -43,6 +61,6 @@ export function createTradePointIcon(
     html: container,
     iconSize: [36, 36],
     iconAnchor: [18, 18],
-    popupAnchor: [0, -20],
+    popupAnchor,
   });
 }
