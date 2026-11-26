@@ -62,6 +62,24 @@ export const tradePoints: TradePoint[] = [
     sells: [],
   },
   {
+    id: "gasstation6",
+    mapId: "east-coast",
+    name: "Gas Station",
+    position: { x: 1824, y: 1800 },
+    icon: "Fuel",
+    buys: ["fuel"],
+    sells: [],
+  },
+  {
+    id: "gasstation7",
+    mapId: "east-coast",
+    name: "Gas Station",
+    position: { x: 267, y: 541 },
+    icon: "Fuel",
+    buys: ["fuel"],
+    sells: [],
+  },
+  {
     id: "fueldepot0",
     mapId: "west-coast",
     name: "Fuel Depot",
@@ -292,5 +310,14 @@ export const tradePoints: TradePoint[] = [
     icon: "Truck",
     buys: ["carparts", "woodenbox", "rebar"],
     sells: ["heavydutyparts"],  
-  }
+  },
+  {
+    id: "Mill",
+    mapId: "east-coast",
+    name: "Mill",
+    position: { x: 1243, y: 1792 },
+    icon: "Flower",
+    buys: ["flour"],
+    sells: ["wheat"],  
+  },
 ];
