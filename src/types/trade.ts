@@ -17,7 +17,7 @@ export interface MapPosition {
 
 export interface Product {
   id: string;
-  mapId: MapId;
+  mapId?: MapId;
   name: string;
   icon?: IconName;
 }
