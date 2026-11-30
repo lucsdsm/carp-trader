@@ -129,7 +129,7 @@ export default function Sidebar({
       </section>
 
       <footer className="sidebar__footer">
-        developed by @lucsdsm.
+        developed by @lucsdsm. maps inspired by Stinger, thx DAF Pvnk & Toino.
       </footer>
     </aside>
   );
