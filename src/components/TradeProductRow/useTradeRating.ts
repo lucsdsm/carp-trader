@@ -69,7 +69,7 @@ export function useTradeRating({
       setError(null);
     } catch {
       setError(
-        "A avaliação foi alterada, mas não pôde ser salva neste navegador.",
+        "The rating was changed but could not be saved in this browser.",
       );
     }
   }

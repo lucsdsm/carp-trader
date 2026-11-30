@@ -17,7 +17,7 @@ function App() {
   );
 
   if (!selectedMap) {
-    return <p role="alert">Mapa não encontrado.</p>;
+    return <p role="alert">Map not found.</p>;
   }
 
   const selectedPoints = tradePoints.filter(

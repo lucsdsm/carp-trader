@@ -45,7 +45,7 @@ export default function TradePointMarker({
       position={position}
       icon={markerIcon}
       title={point.name}
-      alt={`Ponto de comércio: ${point.name}`}
+      alt={`Trade location: ${point.name}`}
       opacity={isDimmed ? 0.3 : 1}
       zIndexOffset={isHighlighted ? 1000 : 0}
       eventHandlers={{

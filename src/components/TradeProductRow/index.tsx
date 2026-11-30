@@ -84,7 +84,7 @@ export default function TradeProductRow({
             <button
               type="button"
               className="trade-product-row__rating-button"
-              aria-label={`Avaliar venda de ${productName} neste local`}
+              aria-label={`Rate ${productName} here`}
               aria-haspopup="menu"
               aria-expanded={ratingMenuOpen}
               onClick={() => {
@@ -100,12 +100,12 @@ export default function TradeProductRow({
               />
               <span>
                 {rating === "good"
-                  ? "Vale a pena"
+                  ? "Worth it"
                   : rating === "neutral"
-                    ? "Depende"
+                    ? "It depends"
                     : rating === "bad"
-                      ? "Não vale"
-                      : "Avaliar"}
+                      ? "Not worth it"
+                      : "Rate"}
               </span>
             </button>
 
@@ -113,13 +113,13 @@ export default function TradeProductRow({
               <div
                 className="trade-product-row__rating-menu"
                 role="menu"
-                aria-label={`Avaliação de venda de ${productName}`}
+                aria-label={`Rating for ${productName}`}
               >
                 {[
-                  ["", "Sem avaliação", "unrated"],
-                  ["good", "Vale a pena", "good"],
-                  ["neutral", "Depende", "neutral"],
-                  ["bad", "Não vale", "bad"],
+                  ["", "Unrated", "unrated"],
+                  ["good", "Worth it", "good"],
+                  ["neutral", "It depends", "neutral"],
+                  ["bad", "Not worth it", "bad"],
                 ].map(([value, label, valueRating]) => (
                   <button
                     key={value || "unrated"}

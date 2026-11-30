@@ -127,7 +127,7 @@ export default function TradePointPopup({
           <button
             type="button"
             className="trade-point-popup__close"
-            aria-label={`Fechar comércio de ${point.name}`}
+            aria-label={`Close trade details for ${point.name}`}
             onClick={onClose}
           >
             ×

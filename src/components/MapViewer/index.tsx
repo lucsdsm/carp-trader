@@ -75,7 +75,7 @@ export default function MapViewer({
   return (
     <section
       className="map-viewer"
-      aria-label={`Mapa de ${name}`}
+      aria-label={`Map of ${name}`}
     >
       <header className="map-viewer__header">
         <div>
@@ -94,14 +94,13 @@ export default function MapViewer({
       <div className="map-viewer__viewport">
         {image.status === "loading" && (
           <p className="map-viewer__message" role="status">
-            Carregando mapa…
+            Loading map…
           </p>
         )}
 
         {image.status === "error" && (
           <p className="map-viewer__message" role="alert">
-            Não foi possível carregar o mapa. Verifique o caminho
-            da imagem.
+            Unable to load the map. Check the image path.
           </p>
         )}
 
@@ -124,7 +123,7 @@ export default function MapViewer({
             <ImageOverlay
               url={image.imageUrl}
               bounds={image.bounds}
-              alt={`Mapa de ${name}`}
+              alt={`Map of ${name}`}
             />
 
             {highlight && (
@@ -190,7 +189,7 @@ export default function MapViewer({
         {selectedPoint && (
           <aside
             className="map-viewer__trade-panel"
-            aria-label={`Comércio de ${selectedPoint.name}`}
+            aria-label={`Trade details for ${selectedPoint.name}`}
           >
             <TradePointPopup
               point={selectedPoint}

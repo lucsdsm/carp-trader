@@ -30,7 +30,7 @@ export default function Sidebar({
   }
 
   return (
-    <aside className="sidebar" aria-label="Painel do Carp Trader">
+    <aside className="sidebar" aria-label="Carp Trader sidebar">
       <header className="sidebar__brand">
         {logoUrl ? (
           <img
