@@ -317,5 +317,17 @@ export const products: Record<string, Product> = {
     mapId: "east-coast",
     name: "Shed",
     icon: "House",
+  },
+  bottlewater: {  
+    id: "bottlewater",
+    mapId: "east-coast",
+    name: "Bottle of Water",
+    icon: "SoapDispenserDroplet",
+  },  
+  rawmeat: {
+    id: "rawmeat",
+    mapId: "east-coast",
+    name: "Raw Meat",
+    icon: "Drumstick",
   }
 };
