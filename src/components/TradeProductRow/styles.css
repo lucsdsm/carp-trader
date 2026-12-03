@@ -29,6 +29,21 @@
   border-left: 3px solid var(--rating-color);
 }
 
+:root[data-theme="light"] .trade-product-row__content[data-rating="good"] {
+  --rating-color: #16783d;
+  --rating-background: #d9f0df;
+}
+
+:root[data-theme="light"] .trade-product-row__content[data-rating="neutral"] {
+  --rating-color: #8a6500;
+  --rating-background: #f8edc7;
+}
+
+:root[data-theme="light"] .trade-product-row__content[data-rating="bad"] {
+  --rating-color: #b62e38;
+  --rating-background: #f8dcdd;
+}
+
 .trade-product-row__content[data-rating="unrated"] {
   border-left: 0;
 }
@@ -76,6 +91,11 @@
   background: rgb(255 255 255 / 5%);
 }
 
+:root[data-theme="light"] .trade-product-row__content:hover,
+:root[data-theme="light"] .trade-product-row__content:focus-within {
+  background: var(--color-surface-hover);
+}
+
 .trade-product-row__content[data-from-other-map="true"][data-product-map="west-coast"] {
   --rating-color: #60a5fa;
   --rating-background: rgb(59 130 246 / 18%);
@@ -92,6 +112,14 @@
   --rating-color: var(--color-accent);
   --rating-background: rgb(255 107 0 / 18%);
   border-left: 3px solid var(--rating-color);
+}
+
+:root[data-theme="light"] .trade-product-row__content[data-from-other-map="true"][data-product-map="west-coast"] {
+  --rating-color: #2563a8;
+}
+
+:root[data-theme="light"] .trade-product-row__content[data-from-other-map="true"][data-product-map="east-coast"] {
+  --rating-color: #267743;
 }
 
 .trade-product-row__rating {

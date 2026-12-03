@@ -1,6 +1,7 @@
 import type { MapDefinition } from "../../data/maps";
 import type { MapId } from "../../types/trade";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import AppIcon from "../AppIcon";
 
 import "./styles.css";
 
@@ -18,7 +19,23 @@ export default function Sidebar({
   logoUrl,
 }: SidebarProps) {
   const [mapMenuOpen, setMapMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    try {
+      return localStorage.getItem("carp-trader-theme") === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
+  });
   const selectedMap = maps.find((map) => map.id === selectedMapId);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("carp-trader-theme", theme);
+    } catch {
+      // The selected theme still applies when storage is unavailable.
+    }
+  }, [theme]);
 
   function handleMapChange(value: string) {
     const selectedMap = maps.find((map) => map.id === value);
@@ -43,7 +60,7 @@ export default function Sidebar({
             className="sidebar__logo-placeholder"
             aria-hidden="true"
           >
-            CT
+            <AppIcon name="Fish" size={26} />
           </span>
         )}
 
@@ -128,8 +145,28 @@ export default function Sidebar({
         </p> */}
       </section>
 
+      <section className="sidebar__section" aria-labelledby="sidebar-settings-title">
+        <h2 id="sidebar-settings-title" className="sidebar__section-title">
+          Settings
+        </h2>
+        <div className="sidebar__setting">
+          <span id="sidebar-theme-label" className="sidebar__setting-label">Dark theme</span>
+          <button
+            className="sidebar__theme-switch"
+            type="button"
+            role="switch"
+            aria-checked={theme === "dark"}
+            aria-labelledby="sidebar-theme-label"
+            onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+          >
+            <span className="sidebar__theme-switch-thumb" />
+          </button>
+        </div>
+      </section>
+
       <footer className="sidebar__footer">
-        developed by @lucsdsm. maps inspired by Stinger, thx DAF Pvnk & Toino.
+        developed by @lucsdsm. maps inspired by Stinger, thx DAF Pvnk & Toino. <br></br>
+        join on carp discord: <a href="https://discord.gg/vhYYZr24" target="_blank" rel="noopener noreferrer">https://discord.gg/vhYYZr24</a>
       </footer>
     </aside>
   );

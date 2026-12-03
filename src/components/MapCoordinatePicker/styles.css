@@ -11,7 +11,7 @@
   max-width: calc(100% - 80px);
   padding: 12px 14px;
 
-  border: 1px solid var(--color-border);
+  border: 0px solid var(--color-border);
   border-left: 3px solid var(--color-accent);
   border-radius: var(--radius-small);
 

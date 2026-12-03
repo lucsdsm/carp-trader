@@ -5,8 +5,8 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color: #f4f4f5;
-  background: #141416;
+  color: var(--color-text);
+  background: var(--color-background);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -32,6 +32,18 @@
   --font-size-2xl: 20px;
 
   --radius-small: 4px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: #e8e8e9;
+  --color-surface: #f7f7f8;
+  --color-surface-hover: #dedee1;
+  --color-border: #c8c8cc;
+  --color-text: #202024;
+  --color-text-muted: #61616b;
+  --color-accent: #c95000;
+  --color-focus: #a84300;
 }
 
 *,

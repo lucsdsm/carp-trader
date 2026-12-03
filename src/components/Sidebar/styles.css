@@ -35,11 +35,10 @@
   display: grid;
   place-items: center;
 
-  border: 1px solid var(--color-accent);
+  border: 0px solid var(--color-accent);
   border-radius: var(--radius-small);
 
   color: var(--color-accent);
-  background: var(--color-background);
 
   font-size: var(--font-size-xl);
   font-weight: 800;
@@ -81,6 +80,52 @@
 
   font-size: var(--font-size-md);
   font-weight: 700;
+}
+
+.sidebar__setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 12px;
+}
+
+.sidebar__setting-label {
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.sidebar__theme-switch {
+  display: flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-text-muted);
+}
+
+.sidebar__theme-switch[aria-checked="true"] {
+  background: var(--color-accent);
+}
+
+.sidebar__theme-switch:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.sidebar__theme-switch-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 150ms ease;
+}
+
+.sidebar__theme-switch[aria-checked="true"] .sidebar__theme-switch-thumb {
+  transform: translateX(16px);
 }
 
 .sidebar__map-selector {
@@ -136,7 +181,7 @@
   border: 0px solid rgb(255 255 255 / 10%);
   border-radius: var(--radius-small);
   background: var(--color-surface);
-  box-shadow: 0 10px 24px rgb(0 0 0 / 45%);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 45%);
 }
 
 .sidebar__map-option {
