@@ -6,7 +6,7 @@ import Sidebar from "./components/Sidebar";
 import { maps } from "./data/maps";
 import { tradePoints } from "./data/tradePoints";
 
-import type { MapId } from "./types/trade";
+import type { MapId, TradePoint } from "./types/trade";
 
 function App() {
   const [selectedMapId, setSelectedMapId] =
@@ -21,7 +21,8 @@ function App() {
   }
 
   const selectedPoints = tradePoints.filter(
-    (point) => point.mapId === selectedMapId,
+    (point): point is TradePoint =>
+      point.mapId === selectedMapId && point.position !== undefined,
   );
 
   return (
