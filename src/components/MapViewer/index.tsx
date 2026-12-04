@@ -3,6 +3,7 @@ import { CRS } from "leaflet";
 import type { LatLngBoundsExpression } from "leaflet";
 import {
   ImageOverlay,
+  SVGOverlay,
   MapContainer,
   useMap,
   ZoomControl,
@@ -17,6 +18,7 @@ import TradePointPopup from "../TradePointPopup";
 import TradeConnections from "../TradeConnections";
 
 import type { TradePoint } from "../../types/trade";
+import type { TradeRoute } from "../../utils/tradeRoutes";
 
 import "leaflet/dist/leaflet.css";
 import "./styles.css";
@@ -26,10 +28,29 @@ interface MapViewerProps {
   imageUrl: string;
   points?: TradePoint[];
   showCoordinatePicker?: boolean;
+  activeRoute: TradeRoute | null;
 }
 
 interface FitMapControlProps {
   bounds: LatLngBoundsExpression;
+}
+
+function curvedRoute(points: TradePoint[], width: number, height: number) {
+  return points.slice(1).map((target, index) => {
+    const source = points[index];
+    const x1 = source.position.x * width / 2048;
+    const y1 = source.position.y * height / 2048;
+    const x2 = target.position.x * width / 2048;
+    const y2 = target.position.y * height / 2048;
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const distance = Math.hypot(dx, dy);
+    if (!distance) return `M ${x1} ${y1}`;
+    const bend = Math.min(distance * 0.15, 120);
+    const cx = Math.max(0, Math.min(width, (x1 + x2) / 2 + dy / distance * bend));
+    const cy = Math.max(0, Math.min(height, (y1 + y2) / 2 - dx / distance * bend));
+    return `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
+  }).join(" ");
 }
 
 function FitMapControl({ bounds }: FitMapControlProps) {
@@ -60,6 +81,7 @@ export default function MapViewer({
   imageUrl,
   points = [],
   showCoordinatePicker = false,
+  activeRoute,
 }: MapViewerProps) {
   const image = useMapImage(imageUrl);
   const [selectedPoint, setSelectedPoint] =
@@ -126,7 +148,18 @@ export default function MapViewer({
               alt={`Map of ${name}`}
             />
 
-            {highlight && (
+            {activeRoute && (
+              <SVGOverlay bounds={image.bounds} className="trade-connections" interactive={false}
+                attributes={{ viewBox: `0 0 ${image.width} ${image.height}`, preserveAspectRatio: "none", "aria-hidden": "true" }}>
+                <g className="trade-connections__route">
+                  {["shadow", "line", "flow"].map((style) => <path key={style}
+                    d={curvedRoute(activeRoute.points, image.width, image.height)}
+                    className={`trade-connections__${style}`} />)}
+                </g>
+              </SVGOverlay>
+            )}
+
+            {!activeRoute && highlight && (
               <TradeConnections
                 points={points}
                 highlight={highlight}
@@ -151,10 +184,12 @@ export default function MapViewer({
                 },
               };
 
-              const isHighlighted = matchesHighlight(point);
+              const isHighlighted = activeRoute
+                ? activeRoute.points.some((routePoint) => routePoint.id === point.id)
+                : matchesHighlight(point);
 
               const isDimmed =
-                highlight !== null &&
+                activeRoute ? !isHighlighted : highlight !== null &&
                 point.id !== highlight.sourcePointId &&
                 !isHighlighted;
 
@@ -165,6 +200,10 @@ export default function MapViewer({
                   imageHeight={image.height}
                   isHighlighted={isHighlighted}
                   isDimmed={isDimmed}
+                  stopNumber={activeRoute ? (() => {
+                    const index = activeRoute.points.findIndex((routePoint) => routePoint.id === point.id);
+                    return index < 0 ? undefined : index + 1;
+                  })() : undefined}
                   onPointSelect={(selected) => {
                     setSelectedPoint(selected);
                     clearHighlight();

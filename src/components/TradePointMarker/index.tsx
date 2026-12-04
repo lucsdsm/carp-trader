@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Marker } from "react-leaflet";
+import { Marker, Tooltip } from "react-leaflet";
 import type { LatLngTuple, LeafletMouseEvent } from "leaflet";
 
 import type {
@@ -15,6 +15,7 @@ interface TradePointMarkerProps {
   imageHeight: number;
   isHighlighted: boolean;
   isDimmed: boolean;
+  stopNumber?: number;
   onPointSelect: (point: TradePoint) => void;
 }
 
@@ -23,6 +24,7 @@ export default function TradePointMarker({
   imageHeight,
   isHighlighted,
   isDimmed,
+  stopNumber,
   onPointSelect,
 }: TradePointMarkerProps) {
   const markerIcon = useMemo(
@@ -51,6 +53,8 @@ export default function TradePointMarker({
       eventHandlers={{
         click: handleClick,
       }}
-    />
+    >
+      {stopNumber !== undefined && <Tooltip permanent direction="top" offset={[14, -9]} className="trade-point-marker__number">{stopNumber}</Tooltip>}
+    </Marker>
   );
 }

@@ -1,0 +1,148 @@
+.route-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--color-surface);
+    border-left: 0px solid var(--color-border);
+}
+
+.route-sidebar__heading {
+    padding: 24px 18px 14px;
+}
+
+.route-sidebar__eyebrow {
+    color: var(--color-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.route-sidebar h2 {
+    margin: 4px 0;
+    font-size: 20px;
+}
+
+.route-sidebar p {
+    margin: 0 0 18px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.route-sidebar label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.route-sidebar select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-background);
+}
+
+.route-sidebar__count {
+    margin-top: 18px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.route-sidebar p.route-sidebar__hint {
+    margin: 4px 0 0;
+    font-size: 11px;
+}
+
+.route-sidebar__list {
+    overflow-y: auto;
+    padding: 0 12px 16px;
+    scrollbar-width: thin;
+}
+
+.route-sidebar__route {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--color-text);
+    background: var(--color-background);
+    text-align: left;
+}
+
+.route-sidebar__route:hover,
+.route-sidebar__route:focus-visible {
+    border-color: var(--color-accent);
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+}
+
+.route-sidebar__stop {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+}
+
+.route-sidebar__stop+.route-sidebar__stop {
+    margin-top: 8px;
+}
+
+.route-sidebar__number {
+    display: grid;
+    place-items: center;
+    flex: 0 0 19px;
+    height: 19px;
+    border-radius: 50%;
+    color: var(--color-accent);
+    background: var(--color-surface);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.route-sidebar__details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 12px;
+}
+
+.route-sidebar__details small {
+    color: var(--color-text-muted);
+    font-size: 11px;
+}
+
+.route-sidebar__more {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-accent);
+    border-radius: 4px;
+    background: transparent;
+}
+
+.route-sidebar__empty {
+    padding: 12px;
+}
+
+@media (max-width: 768px) {
+    .route-sidebar {
+        max-height: 380px;
+        border-left: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .route-sidebar__heading {
+        padding: 16px;
+    }
+}.route-sidebar__select-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--color-accent); }
+.route-sidebar__route[data-pinned="true"] { border-color: var(--color-accent); }
+.route-sidebar__route { cursor: pointer; }
+.route-sidebar__products { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 3px; }
+.route-sidebar__product { display: inline-flex; align-items: center; gap: 5px; padding: 2px 0; border: 0; color: var(--color-text-muted); background: transparent; font-size: 11px; text-align: left; }
+.route-sidebar__product .app-icon { color: var(--color-accent); }
+.route-sidebar__product:hover { color: var(--color-text); }
+.route-sidebar__product:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.route-sidebar__port-setting { margin-top: 12px; }
+.route-sidebar p.route-sidebar__port-hint { margin: 0; font-size: 11px; }
